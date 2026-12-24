@@ -1,9 +1,9 @@
 {
-  "code": 104,
-  "name": "1.0.4",
+  "code": 110,
+  "name": "1.0.10",
   "date": "2026-12-24",
-  "size": 93141480,
-  "sha256": "8dff66196a701d64ae302679b8695a990f81046c14288f5baf5d69f34bfda8cb",
+  "size": 93265322,
+  "sha256": "239f0dc174b6258bfd890743d66b122ecd2378533d16d4bc8751665aac406428",
   "signer": "9f50dbc64bae4e3fe4c0a2d01a1b9062075f1e8aa32c02322f51bc16f31f7e6a",
-  "notes": "• Release app updates through a website"
+  "notes": "• Bank statements read as downloaded, a better payment pop-up, one screen for records, loans in one place, and smoother motion"
 }
