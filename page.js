@@ -30,3 +30,29 @@ fetch('release.json', { cache: 'no-cache' })
     $('news').hidden = !$('notes').children.length;
   })
   .catch(() => {});
+
+// Gold loan payoff. It counts interest by the day and pays it first, as the
+// app does, for a pledge with no interest due yet.
+const pay = document.getElementById('pay');
+const inRupees = (amount) => `₹${Math.round(amount).toLocaleString('en-IN')}`;
+function showPayoff() {
+  const today = new Date();
+  let owed = 120000;
+  let interest = 0;
+  let months = 0;
+  let day = today;
+  while (owed > 0) {
+    months++;
+    const next = new Date(today.getFullYear(), today.getMonth() + months, Math.min(today.getDate(), 28));
+    const due = (owed * 0.09 * Math.round((next - day) / 864e5)) / 365;
+    interest += due;
+    owed = Math.max(0, owed + due - pay.value);
+    day = next;
+  }
+  document.getElementById('pay-now').textContent = `${inRupees(pay.value)} a month`;
+  document.getElementById('pay-result').innerHTML =
+    `Home by <strong>${day.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</strong>, after ${inRupees(interest)} of interest.`;
+}
+pay.addEventListener('input', showPayoff);
+document.getElementById('payoff').hidden = false;
+showPayoff();

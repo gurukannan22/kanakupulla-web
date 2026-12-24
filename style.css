@@ -2,6 +2,9 @@
 @font-face { font-family: Hanken; font-weight: 600; font-display: swap; src: url(assets/hanken-600.woff2) format("woff2"); }
 @font-face { font-family: Hanken; font-weight: 700; font-display: swap; src: url(assets/hanken-700.woff2) format("woff2"); }
 
+/* Hanken Grotesk has no rupee sign, so that one glyph is Noto Sans. */
+@font-face { font-family: Rupee; font-weight: 400 700; font-display: swap; src: url(assets/rupee.woff2) format("woff2"); unicode-range: U+20B9; }
+
 :root {
   color-scheme: light dark;
   --page: #fff;
@@ -45,7 +48,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-  font: 400 1.125rem/1.5 Hanken, system-ui, sans-serif;
+  font: 400 1.125rem/1.5 Hanken, Rupee, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
@@ -120,8 +123,8 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 .caption p { margin-top: .75rem; color: var(--muted); }
 
 /* With motion: one pinned stage. motion.js moves everything from the scroll. */
-.motion .film { height: 650vh; height: 650svh; }
-.motion .film .stage, .motion .lift .stage, .motion .dusk .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.motion .film { height: 560vh; height: 560svh; }
+.motion .film .stage, .motion .lift .stage, .motion .dusk .stage, .motion .trip .stage, .motion .renewals .stage, .motion .road .stage, .motion .gold .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .motion .film .stage, .lift { overflow: clip; }
 .motion .film { margin-top: calc(var(--bar) * -1); }
 .motion .film .hero { padding-top: calc(var(--bar) + clamp(2rem, 7svh, 4.5rem)); position: relative; will-change: transform; }
@@ -158,6 +161,106 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 .glare { display: none; }
 .motion .glare { display: block; position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 42%, #ffffff30 49%, #ffffff12 54%, transparent 60%); transform: translateX(var(--glare, -60%)); }
 
+/* A trip: four people around one phone, with coins passing between them. */
+.trip, .road, .gold { color: #fff; overflow: clip; }
+.trip .sub, .road .sub, .gold .sub { color: #ffffffd0; }
+.trip { background: #17536a; }
+.trip .stage, .renewals .stage, .road .stage, .gold .stage { max-width: 74rem; margin-inline: auto; padding: 6rem 1.25rem; display: grid; gap: 2.5rem; }
+.trip .big { max-width: 9ch; }
+.beats { display: grid; gap: 1.5rem; }
+.beats h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.025em; line-height: 1.15; }
+.beats p { margin-top: .5rem; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.45; color: #ffffffd9; max-width: 34ch; }
+.scene { position: relative; }
+.trip .scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }
+.trip .phone, .road .phone, .gold .phone { --w: var(--size, 17rem); --edge: #ffffff52; }
+.trip .screen picture:not(.on) { display: none; }
+.person { display: flex; align-items: center; gap: .75rem; }
+.person span { display: grid; place-items: center; width: 4rem; height: 4rem; flex: none; border-radius: 50%; background: var(--c); color: #fff; font-size: 1.75rem; font-weight: 700; box-shadow: 0 0 0 4px #ffffff2e; }
+.person b { display: block; font-weight: 600; }
+.person small { display: block; font-size: 1rem; line-height: 1.35; }
+.motion .trip { height: 460vh; height: 460svh; }
+.motion .trip .stage { align-content: start; }
+.motion .beats { position: relative; }
+.motion .beats li { grid-area: 1 / 1; opacity: 0; will-change: transform, opacity; }
+.motion .trip .scene { grid-area: auto; display: block; position: absolute; left: 50%; top: 50%; width: 0; height: 0; perspective: 1500px; }
+.motion .trip .device, .motion .person, .coin { position: absolute; left: 0; top: 0; }
+.motion .trip .screen picture { display: block; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.motion .trip .screen picture.on { opacity: 1; }
+.motion .trip .device { z-index: 1; }
+.motion .person { z-index: 2; flex-direction: column; gap: .5rem; text-align: center; width: 9rem; will-change: transform; }
+.motion .person span { width: 5rem; height: 5rem; font-size: 2.125rem; }
+.motion .person p { position: relative; line-height: 1.3; }
+.motion .person small { position: absolute; inset-inline: -1rem; top: 1.45rem; opacity: 0; transition: opacity .3s; }
+.motion .person small.on { opacity: 1; }
+.coin { z-index: 3; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 34% 28%, #ffe9a3, #e3ad2d 58%, #a87411); box-shadow: inset 0 0 0 2px #f8d877, 0 8px 18px -4px #00000073; color: #7b530a; font-weight: 700; font-size: 1.25rem; opacity: 0; will-change: transform; }
+
+/* The next four weeks. A day rises by what it will cost. */
+.renewals { background: var(--page); overflow: clip; }
+.renewals .big { max-width: 11ch; color: #8450b5; }
+@media (prefers-color-scheme: dark) { .renewals .big, .renewals .total span { color: #c79cf0; } }
+.renewals .sub { margin-top: 1.5rem; max-width: 34ch; }
+.total { margin-top: 2rem; font-size: 1.1875rem; font-weight: 600; }
+.total span { display: block; color: #8450b5; font-size: clamp(3rem, 7vw, 5rem); font-weight: 700; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .375rem; width: min(34rem, 100%); margin-inline: auto; }
+.day-tile { position: relative; aspect-ratio: 1; }
+.cap { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 22%; background: var(--soft); color: var(--muted); font-weight: 600; }
+.due .cap { background: var(--c); color: #fff; }
+.cap svg, .disc svg { width: 46%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html:not(.motion) .days { grid-template-columns: 1fr; gap: .75rem; }
+html:not(.motion) .day-tile { display: none; }
+html:not(.motion) .due { display: flex; align-items: center; gap: 1rem; aspect-ratio: auto; }
+html:not(.motion) .due .cap { position: static; width: 3rem; height: 3rem; }
+.motion .renewals { height: 330vh; height: 330svh; }
+.motion .days { --tile: min(5.25rem, 5.4vw); grid-template-columns: repeat(7, var(--tile)); gap: calc(var(--tile) * .14); width: max-content; transform-style: preserve-3d; will-change: transform; }
+.motion .renewals .scene { perspective: 1700px; }
+.motion .day-tile { transform-style: preserve-3d; }
+.motion .due .cap { will-change: transform; }
+.motion .due i { position: absolute; left: 6%; width: 88%; height: 100px; transform-origin: 0 0; background: var(--c); }
+.motion .due i:nth-of-type(1) { filter: brightness(.72); }
+.motion .due i:nth-of-type(2) { filter: brightness(.55); }
+.motion .tag { position: absolute; left: 50%; top: 50%; white-space: nowrap; padding: .3rem .75rem; border-radius: 99px; background: var(--text); color: var(--page); font-size: .9375rem; line-height: 1.35; box-shadow: 0 10px 24px -8px #0008; will-change: transform; }
+.tag time { opacity: .75; }
+.tag.short time, .tag.short b { display: none; }
+.tag b { font-weight: 600; }
+
+/* Planned payments come up the road, soonest first. */
+.road { background: #10304a; }
+.road .words { text-align: center; position: relative; z-index: 2; }
+.road .sub { max-width: 46ch; margin: 1.25rem auto 0; }
+.road ol { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+.bill { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center; padding: 1.25rem 1.375rem; border-radius: 24px; background: #fff; color: #17202c; }
+.disc { grid-row: span 2; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--c); color: #fff; }
+.bill time { font-size: 1rem; color: #5d6878; line-height: 1.3; }
+.bill b { font-weight: 600; font-size: 1.1875rem; line-height: 1.3; }
+.bill strong { grid-column: 1 / -1; margin-top: .875rem; font-weight: 700; font-size: 2.5rem; letter-spacing: -.04em; line-height: 1.05; }
+.bill small { grid-column: 1 / -1; font-size: 1rem; color: #5d6878; }
+.road .device { margin: 2.5rem auto 0; }
+.motion .road { height: 430vh; height: 430svh; }
+.motion .road .stage { display: block; max-width: none; padding: clamp(5.5rem, 11svh, 7.5rem) 1.25rem 0; }
+.motion .road .scene { position: absolute; inset: 0; perspective: 1050px; perspective-origin: 50% 46%; }
+.motion .road ol { display: block; position: absolute; inset: 0; transform-style: preserve-3d; }
+.motion .bill, .motion .road .device { position: absolute; left: 50%; top: 56%; margin: 0; will-change: transform; }
+.motion .bill { width: min(20rem, 74vw); }
+.floor { display: none; }
+.motion .floor { display: block; position: absolute; left: 50%; top: 88%; width: 300vw; height: 5200px; margin-left: -150vw; transform-origin: 50% 100%; margin-top: -5200px; transform: rotateX(90deg); background: repeating-linear-gradient(0deg, #ffffff2b 0 3px, transparent 3px 325px) 0 var(--run, 0px), linear-gradient(90deg, transparent 49.85%, #ffffff40 49.85% 50.15%, transparent 50.15%); mask-image: linear-gradient(0deg, #000 30%, transparent 85%); -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent 85%); }
+
+/* Bangles circle the phone, passing in front of it and behind. */
+.gold { background: #2b1e04; }
+.gold .big { max-width: 10ch; color: #f3c95f; }
+.gold .sub { margin-top: 1.5rem; max-width: 36ch; }
+.gold .words { position: relative; z-index: 1; }
+.payoff { margin-top: 2.5rem; max-width: 27rem; }
+.payoff label { color: #ffffffd0; }
+.payoff output { display: block; font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
+.payoff input { width: 100%; height: 2.75rem; margin: .25rem 0; accent-color: #f3c95f; cursor: pointer; }
+.payoff p strong { color: #f3c95f; }
+.gold .device { margin-inline: auto; }
+.motion .gold { height: 230vh; height: 230svh; }
+.motion .gold .scene { perspective: 1600px; display: grid; place-items: center; }
+.vault { transform-style: preserve-3d; position: relative; }
+.bangle { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform; }
+.bangle i { position: absolute; border-radius: 50%; border: solid; translate: -50% -50%; }
+
 /* Home, lifted apart. */
 .lift { background: var(--soft); }
 .lift .stage { display: grid; gap: 3rem; justify-items: center; padding: 6rem 1.25rem; max-width: 74rem; margin-inline: auto; }
@@ -165,12 +268,12 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 .lift h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
 .lift li p { margin-top: .25rem; color: var(--muted); max-width: 34ch; }
 .lift .phone { --w: var(--lift, 17rem); }
-.motion .lift { height: 380vh; height: 380svh; }
+.motion .lift { height: 320vh; height: 320svh; }
 .motion .lift .stage { perspective: 2200px; }
 .motion .lift li { transition: opacity .35s; opacity: .45; }
 .motion .lift li.on { opacity: 1; }
 .dim { position: absolute; inset: 0; background: var(--soft); opacity: 0; }
-.pieces { transform-style: preserve-3d; position: absolute; inset: calc(var(--lift, 17rem) * .026); }
+.pieces { transform-style: preserve-3d; position: absolute; inset: 2.6%; inset-block: 1.2%; }
 .motion .piece { display: block; position: absolute; overflow: hidden; border-radius: 10px; box-shadow: 0 18px 40px -10px #0f172a66; will-change: transform; }
 .piece img { position: absolute; max-width: none; width: var(--iw); height: auto; left: var(--ix); top: 0; transform: translateY(var(--it)); }
 
@@ -186,7 +289,7 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 
 /* Light and dark share one stage. The night half is uncovered by the scroll. */
 .dusk .stage { height: 100vh; height: 100svh; min-height: 34rem; overflow: clip; }
-.motion .dusk { height: 260vh; height: 260svh; }
+.motion .dusk { height: 230vh; height: 230svh; }
 .half { position: absolute; inset: 0; perspective: 1600px; }
 .half h2 { position: absolute; top: 50%; translate: 0 -50%; font-size: clamp(2.75rem, 8.4vw, 8rem); }
 .day { background: #fff; color: #17202c; }
@@ -215,6 +318,12 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 .flow .phone { --w: var(--card); --shadow: 0 30px 60px -24px #17202c4d; }
 .flow h3 { margin-top: 2rem; font-size: 1.5rem; letter-spacing: -.02em; }
 .flow p { margin: .25rem auto 0; color: var(--muted); max-width: 28ch; text-wrap: balance; }
+
+.index { padding-block: var(--gap) 0; }
+.index > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 2.5rem 2rem; margin-top: 3rem; }
+.index h3 { font-size: 1.375rem; letter-spacing: -.02em; }
+.index ul { margin-top: .75rem; }
+.index li { padding-block: .3rem; color: var(--muted); }
 
 .vow { padding-block: var(--gap); }
 .vow h2 { font-weight: 700; font-size: clamp(min(2rem, 9vw), 5vw, 4rem); letter-spacing: -.035em; line-height: 1.12; text-wrap: pretty; }
@@ -267,6 +376,29 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .motion .lift li { grid-area: 1 / 1; opacity: 0; }
   .motion .lift .device { position: absolute; left: 50%; top: 66%; margin-left: calc(var(--lift) * -.526); margin-top: calc(var(--lift) * -1.1); }
   .arrows { display: none; }
+}
+@media (max-width: 47.99rem) {
+  .motion .trip .stage, .motion .renewals .stage, .motion .gold .stage { padding-block: 5rem 0; gap: 1rem; align-content: start; }
+  .motion .trip .big { max-width: none; font-size: min(2.25rem, 9.6vw); }
+  .motion .person { width: 6.5rem; }
+  .motion .person span { width: 3.75rem; height: 3.75rem; font-size: 1.625rem; }
+  .motion .person small { font-size: .9375rem; inset-inline: 0; }
+  .coin { width: 1.875rem; height: 1.875rem; font-size: 1rem; }
+  .motion .renewals .big, .motion .gold .big, .motion .road .big { font-size: min(2.375rem, 10vw); max-width: none; }
+  .motion .renewals .sub, .motion .gold .sub, .motion .road .sub { margin-top: .875rem; font-size: 1.0625rem; }
+  .motion .total { margin-top: 1rem; font-size: 1.0625rem; }
+  .motion .total span { font-size: 2.75rem; }
+  .motion .days { --tile: 10.6vw; margin-top: 4.5rem; }
+  .motion .tag { font-size: .8125rem; padding: .2rem .5rem; }
+  .motion .payoff { margin-top: 1rem; }
+  .motion .gold .scene { margin-top: 1.5rem; }
+}
+@media (min-width: 48rem) {
+  .trip .stage, .renewals .stage, .gold .stage { grid-template-columns: 1fr 1fr; align-items: center; }
+  .trip .scene { grid-column: 2; grid-row: 1 / 3; }
+  .motion .trip .stage { grid-template-columns: 1fr; align-content: center; padding-block: 3.5rem 0; }
+  .motion .trip .big, .motion .beats { width: 42%; }
+  .motion .renewals .stage, .motion .gold .stage { padding-block: 3.5rem 0; }
 }
 /* Tall screens, tablets included: words above, phone below. */
 @media (max-aspect-ratio: 1/1) {

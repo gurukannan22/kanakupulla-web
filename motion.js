@@ -2,18 +2,13 @@
 // pointer and, on the first screen, a slow float. With reduced motion, or
 // without this script, the page shows the same content standing still. A phone
 // held sideways is too short for the pinned scenes, so it gets that page too.
+import { $, $$, clamp, ease, mix, part, pose, thicken } from './tools.js';
+import { drawScenes, measureScenes } from './scenes.js';
+
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce), (max-height: 30rem)').matches) return;
   const root = document.documentElement;
   root.classList.add('motion');
-
-  const $ = (query, from = document) => from.querySelector(query);
-  const $$ = (query, from = document) => [...from.querySelectorAll(query)];
-  const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
-  const mix = (from, to, t) => from + (to - from) * t;
-  const ease = (t) => t * t * (3 - 2 * t);
-  /** How far [value] is from [start] to [end], eased, from 0 to 1. */
-  const part = (value, start, end) => ease(clamp((value - start) / (end - start)));
 
   const nav = $('#nav');
   const film = $('#film');
@@ -35,39 +30,7 @@
   const cards = $$('li', flow);
   const tiles = $$('.tile');
 
-  let W, H, wide, leadW, heroEnd, places;
-
-  function thicken(device, slices) {
-    const depth = leadW * 0.085;
-    $$('.rim, .side, .back, .key', device).forEach((part) => part.remove());
-    $('.phone', device).style.transform = `translateZ(${depth / 2 + 0.5}px)`;
-    for (let i = 0; i < slices; i++) {
-      const rim = document.createElement('i');
-      rim.className = 'rim';
-      rim.style.transform = `translateZ(${mix(-depth / 2, depth / 2, i / (slices - 1))}px)`;
-      device.append(rim);
-    }
-    for (const turn of [-90, 90]) {
-      const side = document.createElement('i');
-      side.className = 'side';
-      side.style.width = `${depth}px`;
-      side.style.transform = `translateX(-50%) rotateY(${turn}deg) translateZ(${leadW / 2 + 0.5}px)`;
-      device.append(side);
-    }
-    if (device !== lead) return;
-    for (const [top, height] of [[24, 8], [35, 15]]) {
-      const key = document.createElement('i');
-      key.className = 'key';
-      key.style.top = `${top}%`;
-      key.style.height = `${height}%`;
-      device.append(key);
-    }
-    const back = document.createElement('div');
-    back.className = 'back';
-    back.innerHTML = '<span class="lens"></span><img src="assets/logo.svg" alt="">';
-    back.style.transform = `rotateY(180deg) translateZ(${depth / 2 + 0.5}px)`;
-    device.append(back);
-  }
+  let W, H, wide, leadW, heroEnd, places, dark;
 
   function measure() {
     const width = root.clientWidth;
@@ -82,8 +45,8 @@
     root.style.setProperty('--lead', `${leadW}px`);
     root.style.setProperty('--lift', `${wide ? Math.min(300, H * 0.33, W * 0.26) : Math.min(220, H * 0.25)}px`);
     heroEnd = hero.offsetTop + hero.offsetHeight;
-    thicken(lead, wide ? 20 : 12);
-    sats.forEach((sat) => thicken(sat, wide ? 8 : 5));
+    thicken(lead, leadW, wide ? 20 : 12, true);
+    sats.forEach((sat) => thicken(sat, leadW, wide ? 8 : 5));
     place();
   }
 
@@ -92,12 +55,15 @@
       const box = element.getBoundingClientRect();
       return { top: box.top + scrollY, height: box.height };
     };
+    measureScenes(W, H, wide, at);
     places = { film: at(film), lift: at(lift), dusk: at(dusk), together: at(together), vow: at(vow), duo: at($('.duo')), tiles: tiles.map(at) };
+    dark = [
+      { at: places.film, from: 0.72 },
+      ...['trip', 'road', 'gold'].map((id) => ({ at: at($(`#${id}`)), from: 0 })),
+      { at: places.dusk, from: 0.95 },
+      { at: places.together, from: 0 },
+    ];
   }
-
-  const pose = (x, y, z, rx, ry, rz) =>
-    `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) ` +
-    `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
 
   // Where each phone floats on the first screen: x in widths, y in heights.
   const orbit = [
@@ -108,8 +74,8 @@
   ];
 
   const OPEN = 1.1; // screens of scrolling from the first view to the first account
-  const HOLD = 0.5;
-  const SPIN = 0.8;
+  const HOLD = 0.35;
+  const SPIN = 0.7;
 
   function drawFilm(y, time, px, py) {
     const p = (y - places.film.top) / H;
@@ -193,7 +159,7 @@
     const p = (y - places.lift.top) / H;
     if (p < -1 || p > 3.8) return;
     const tip = part(p, -0.35, 0.45);
-    const close = part(p, 2.45, 2.8);
+    const close = part(p, 2.05, 2.35);
     const lean = tip * (1 - close * 0.25);
     const device = $('.device', lift);
     device.style.transform =
@@ -202,7 +168,7 @@
     const reach = leadW * (wide ? 0.62 : 0.4);
     let raised = 0;
     pieces.forEach((piece, i) => {
-      const up = part(p, 0.35 + i * 0.5, 0.85 + i * 0.5);
+      const up = part(p, 0.35 + i * 0.38, 0.8 + i * 0.38);
       if (up > 0.3) raised = i;
       piece.style.transform = `translateZ(${(up * reach * (1 - i * 0.2) + 1).toFixed(1)}px)`;
       piece.style.opacity = up > 0 ? 1 : 0;
@@ -214,7 +180,7 @@
   function drawDusk(y, px, py) {
     const p = (y - places.dusk.top) / H;
     if (p < -1 || p > 2.6) return;
-    const cut = 1 - part(p, 0.15, 1.35);
+    const cut = 1 - part(p, 0.12, 1.1);
     $('.night', dusk).style.setProperty('--cut', `${(cut * 100).toFixed(2)}%`);
     const turn = mix(24, -24, clamp((p + 0.6) / 2.6));
     for (const device of $$('.device', dusk)) {
@@ -292,21 +258,18 @@
     eased.y += (pointer.y - eased.y) * follow * 0.6;
     const y = eased.scroll;
     drawFilm(y, now, eased.x, eased.y);
+    drawScenes(y, eased.x, eased.y);
     drawLift(y, eased.x, eased.y);
     drawDusk(y, eased.x, eased.y);
     drawPassing(y, eased.x, eased.y);
 
-    const bar = nav.offsetHeight / 2;
-    const film = scrollY - places.film.top;
-    const pair = places.together;
-    nav.classList.toggle('over',
-      (film > H * 0.72 && film + bar < places.film.height) ||
-      (scrollY - places.dusk.top > H * 1.2 && scrollY + bar < places.dusk.top + places.dusk.height) ||
-      (scrollY + bar > pair.top && scrollY + bar < pair.top + pair.height));
+    // The bar goes clear over a section that fills the screen with colour.
+    const line = scrollY + nav.offsetHeight / 2;
+    nav.classList.toggle('over', dark.some(({ at, from }) => line > at.top + from * H && line < at.top + at.height));
 
     const settled = Math.abs(scrollY - y) < 0.3 && Math.abs(pointer.x - eased.x) + Math.abs(pointer.y - eased.y) < 0.002;
     // The first screen keeps floating; anywhere else the loop stops at rest.
-    running = !settled || film < H;
+    running = !settled || scrollY < places.film.top + H;
     if (running) requestAnimationFrame(frame);
   }
   function wake() {
