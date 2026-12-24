@@ -4,6 +4,7 @@ The page where people download the Kanakupulla Android app, and the home of its 
 
 - `index.html`, `style.css`, `page.js` (the current release) and the 3D (`motion.js`, with the feature scenes in `scenes.js` and shared helpers in `tools.js`) are the page. There is no build step. With reduced motion or no script, the same content stands still.
 - `assets/screens/` holds app screens with sample data, in light and dark. `assets/preview.jpg` (1200 × 630) is the picture shown when the link is shared.
+- `assets/logos/` holds the marks of banks, lenders and services, copied from the sources the app uses. They belong to their owners and are shown only to say what the app recognises. No licence review has been done, so remove any that an owner objects to.
 - `release.json` holds the current version. The app's release workflow rewrites it, so don't edit it by hand.
 - Vercel deploys `main`. `vercel.json` sets the headers.
 

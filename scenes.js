@@ -1,9 +1,55 @@
-// One pinned scene for each feature: a trip, renewals, planned payments and
+// One pinned scene for each feature: the brands it knows, a trip, renewals, planned payments and
 // gold loans. motion.js calls these with the smoothed scroll position.
 import { $, $$, clamp, mix, part, pose, thicken } from './tools.js';
 
 const rupees = (amount) => `₹${Math.round(amount).toLocaleString('en-IN')}`;
 let W, H, wide, at;
+
+/* The names it knows: a globe of logos that opens out into a wall */
+
+const brands = $('#brands');
+const globe = $('.globe', brands);
+const logos = $$('li', globe);
+// Points spread evenly over a ball, from top to bottom.
+const ball = logos.map((_, i) => {
+  const y = 1 - ((i + 0.5) / logos.length) * 2;
+  return { y, round: Math.sqrt(1 - y * y), turn: i * Math.PI * (3 - Math.sqrt(5)) };
+});
+
+function drawBrands(y, px, py) {
+  const p = (y - at.brands.top) / H;
+  if (p < -1 || p > 3.2) return;
+  const gather = part(p, -0.75, 0.25);
+  const across = wide ? 12 : 6;
+  const down = logos.length / across;
+  const radius = (wide ? Math.min(H * 0.26, W * 0.27) : Math.min(W * 0.41, H * 0.26)) * mix(2.6, 1, gather);
+  const gap = wide ? Math.min(W * 0.92, 1180) / across : Math.min((W - 24) / across, (H * 0.6) / down);
+  const spin = p * 2.6 + px * 0.5;
+  const tilt = 0.32 - py * 0.3;
+  logos.forEach((logo, i) => {
+    const point = ball[i];
+    const a = point.turn + spin;
+    const x = Math.sin(a) * point.round;
+    const z = Math.cos(a) * point.round;
+    const yy = point.y * Math.cos(tilt) - z * Math.sin(tilt);
+    const zz = point.y * Math.sin(tilt) + z * Math.cos(tilt);
+    const column = i % across;
+    const row = Math.floor(i / across);
+    // The wall fills from the left, one column after another.
+    const open = part(p, 1.05 + column * (wide ? 0.035 : 0.06), 1.6 + column * (wide ? 0.035 : 0.06));
+    const wave = Math.sin(column * 0.75 + p * 4) * (wide ? 46 : 18) * open;
+    const arc = Math.sin(open * Math.PI);
+    logo.style.transform = pose(
+      mix(x * radius, (column - (across - 1) / 2) * gap, open) - px * 20 * open,
+      mix(yy * radius, (row - (down - 1) / 2) * gap, open) - arc * H * 0.08,
+      mix(zz * radius, wave, open) + arc * 220,
+      mix(-yy * 38, -py * 14, open),
+      mix(x * 42, px * 16, open) + arc * 40,
+    );
+    // The far side of the globe is fainter.
+    logo.style.opacity = mix(clamp(0.62 + zz * 0.75, 0.12, 1), 1, open) * clamp(gather * 1.6);
+  });
+}
 
 /* A trip */
 
@@ -194,8 +240,11 @@ export function measureScenes(width, height, isWide, place) {
   W = width;
   H = height;
   wide = isWide;
-  at = { trip: place(trip), renewals: place(renewals), road: place(road), gold: place(gold) };
+  at = { brands: place(brands), trip: place(trip), renewals: place(renewals), road: place(road), gold: place(gold) };
   if (!resized) return;
+
+  const logoW = wide ? Math.min(84, H * 0.086, W * 0.062) : Math.min(50, W * 0.125, H * 0.062);
+  brands.style.setProperty('--logo', `${logoW}px`);
 
   tripW = wide ? Math.min(270, H * 0.31, W * 0.2) : Math.min(190, W * 0.46, H * 0.23);
   trip.style.setProperty('--size', `${tripW}px`);
@@ -222,6 +271,7 @@ export function measureScenes(width, height, isWide, place) {
 }
 
 export function drawScenes(y, px, py) {
+  drawBrands(y, px, py);
   drawTrip(y, px, py);
   drawRenewals(y, px, py);
   drawRoad(y, px, py);

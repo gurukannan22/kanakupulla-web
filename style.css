@@ -124,7 +124,7 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 
 /* With motion: one pinned stage. motion.js moves everything from the scroll. */
 .motion .film { height: 560vh; height: 560svh; }
-.motion .film .stage, .motion .lift .stage, .motion .dusk .stage, .motion .trip .stage, .motion .renewals .stage, .motion .road .stage, .motion .gold .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.motion .film .stage, .motion .brands .stage, .motion .lift .stage, .motion .dusk .stage, .motion .trip .stage, .motion .renewals .stage, .motion .road .stage, .motion .gold .stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .motion .film .stage, .lift { overflow: clip; }
 .motion .film { margin-top: calc(var(--bar) * -1); }
 .motion .film .hero { padding-top: calc(var(--bar) + clamp(2rem, 7svh, 4.5rem)); position: relative; will-change: transform; }
@@ -160,6 +160,21 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 .key { position: absolute; right: -3px; width: 4px; border-radius: 3px; background: #96a0ad; }
 .glare { display: none; }
 .motion .glare { display: block; position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 42%, #ffffff30 49%, #ffffff12 54%, transparent 60%); transform: translateX(var(--glare, -60%)); }
+
+/* The names it knows. */
+.brands { overflow: clip; }
+.brands .stage { padding: 6rem 1.25rem; }
+.brands .words { max-width: 46rem; margin-inline: auto; text-align: center; position: relative; z-index: 2; }
+.brands .sub { margin: 1.25rem auto 0; max-width: 42ch; }
+.globe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; max-width: 62rem; margin: 3rem auto 0; }
+.globe li { width: var(--logo, 4rem); }
+.globe img, .lenders img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 24%; box-shadow: 0 0 0 1px #17202c1a, 0 14px 28px -12px #17202c59; }
+.motion .brands { height: 330vh; height: 330svh; }
+.motion .brands .stage { padding: clamp(4.75rem, 10svh, 6.5rem) 1.25rem 0; }
+.motion .globe { display: block; position: absolute; left: 50%; top: 67%; width: 0; height: 0; margin: 0; perspective: 1300px; }
+.motion .globe li { position: absolute; left: 0; top: 0; will-change: transform; }
+.lenders { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.lenders li { width: 2.75rem; }
 
 /* A trip: four people around one phone, with coins passing between them. */
 .trip, .road, .gold { color: #fff; overflow: clip; }
@@ -205,6 +220,9 @@ h1 { font-size: clamp(min(3.25rem, 14.5vw), 10.5vw, 7.5rem); line-height: .96; }
 .day-tile { position: relative; aspect-ratio: 1; }
 .cap { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 22%; background: var(--soft); color: var(--muted); font-weight: 600; }
 .due .cap { background: var(--c); color: #fff; }
+.cap img { width: 100%; height: 100%; border-radius: inherit; }
+.disc.mark { background: none; border-radius: 26%; box-shadow: 0 0 0 1px #17202c24; }
+.disc img { width: 100%; height: 100%; border-radius: inherit; }
 .cap svg, .disc svg { width: 46%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 html:not(.motion) .days { grid-template-columns: 1fr; gap: .75rem; }
 html:not(.motion) .day-tile { display: none; }
@@ -391,6 +409,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .motion .days { --tile: 10.6vw; margin-top: 4.5rem; }
   .motion .tag { font-size: .8125rem; padding: .2rem .5rem; }
   .motion .payoff { margin-top: 1rem; }
+  .motion .brands .big { font-size: min(2.375rem, 10vw); }
+  .motion .brands .sub { margin-top: .875rem; font-size: 1.0625rem; }
+  .motion .lenders { margin-top: .875rem; gap: .5rem; }
+  .motion .lenders li { width: 2.25rem; }
   .motion .gold .scene { margin-top: 1.5rem; }
 }
 @media (min-width: 48rem) {
@@ -399,6 +421,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .motion .trip .stage { grid-template-columns: 1fr; align-content: center; padding-block: 3.5rem 0; }
   .motion .trip .big, .motion .beats { width: 42%; }
   .motion .renewals .stage, .motion .gold .stage { padding-block: 3.5rem 0; }
+}
+@media (max-width: 47.99rem) and (max-height: 50rem) {
+  .motion .lenders { display: none; }
 }
 /* Tall screens, tablets included: words above, phone below. */
 @media (max-aspect-ratio: 1/1) {
