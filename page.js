@@ -12,7 +12,7 @@ fetch('release.json', { cache: 'no-cache' })
       return;
     }
     const size = Math.max(1, Math.round(release.size / 1e6));
-    $('facts').textContent = `Version ${release.name}, ${size} MB, for Android 7 or later`;
+    $('facts').textContent = `Beta version ${release.name}, ${size} MB, for Android 7 or later`;
     $('hash').textContent = release.sha256;
     $('name').textContent = release.name;
     $('date').dateTime = release.date;

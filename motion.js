@@ -62,6 +62,7 @@ import { drawScenes, measureScenes } from './scenes.js';
       ...['trip', 'road', 'gold'].map((id) => ({ at: at($(`#${id}`)), from: 0 })),
       { at: places.dusk, from: 0.95 },
       { at: places.together, from: 0 },
+      { at: at($('#guide')), from: 0 },
     ];
   }
 

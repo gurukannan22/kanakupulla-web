@@ -258,12 +258,27 @@
     <div class="wrap">
       <img class="app-icon" src="assets/logo.svg" alt="" width="112" height="112">
       <h2 class="big">Get Kanakupulla.</h2>
+      <p class="sub">It’s in beta and not on the Play Store yet, so Android asks you to do a little more. This is how.</p>
       <a class="pill js-download" href="https://github.com/gurukannan22/kanakupulla-web/releases/latest/download/kanakupulla.apk" data-soon="First version coming soon">Download for Android</a>
-      <ol class="steps">
-        <li><h3>Download</h3><p>Open this page on your phone and tap the button.</p></li>
-        <li><h3>Allow</h3><p>Open the file. If Android stops you, tap <strong>Settings</strong> and let your browser install apps.</p></li>
-        <li><h3>Install</h3><p>Tap <strong>Install</strong>, then open Kanakupulla.</p></li>
-      </ol>
+    </div>
+    <div class="guide" id="guide">
+      <div class="guide-in">
+        <p class="said" id="said" role="status" tabindex="-1" hidden></p>
+        <h2 class="big">Install it, step by step.</h2>
+        <div class="demo-phone">
+          <div class="phone" aria-hidden="true"><div class="screen"><div class="demo"></div><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+          <button class="demo-toggle" type="button">Pause</button>
+        </div>
+        <ol class="guide-steps">
+          <li><h3><button type="button">Download the app</button></h3><div><p>Tap <strong>Download for Android</strong> here, on your phone. If Chrome says the file might be harmful, tap <strong>Download anyway</strong>.</p></div></li>
+          <li><h3><button type="button">Pause Play Protect</button></h3><div><p>If you don’t, Android may say <strong>App blocked</strong>. Open the <strong>Play Store</strong> and tap your picture, then <strong>Play Protect</strong>, then the gear. Turn off <strong>Scan apps with Play Protect</strong> and choose <strong>Pause</strong>.</p></div></li>
+          <li><h3><button type="button">Install Kanakupulla</button></h3><div><p>Open the file from <strong>Downloads</strong>. If asked, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>. Go back and tap <strong>Install</strong>.</p></div></li>
+          <li><h3><button type="button">Turn Play Protect back on</button></h3><div><p>Go to the same place and turn <strong>Scan apps with Play Protect</strong> on. It guards all your other apps, so please don’t skip this.</p></div></li>
+        </ol>
+        <p class="guard"><strong>Pause it only for this, and only because you want to.</strong> If someone calls or messages asking you to turn off Play Protect, it’s likely a scam.</p>
+      </div>
+    </div>
+    <div class="wrap">
       <p class="care"><strong>Updating? Install over the old version.</strong> Don’t uninstall it first. That deletes anything on the phone that isn’t in the cloud yet.</p>
 
       <div class="more">
@@ -271,6 +286,16 @@
           <summary>What’s new in <span id="name"></span></summary>
           <ul id="notes"></ul>
           <p><time id="date"></time></p>
+        </details>
+        <details>
+          <summary>Why does Play Protect block it?</summary>
+          <p>In India and some other countries, Play Protect blocks any app from outside the Play Store that could read SMS or notifications, because scam apps misuse them. Kanakupulla can use both to spot your payments. They stay off until you turn them on, and the text of your messages never leaves your phone.</p>
+          <p>While Play Protect is paused, your phone doesn’t check other apps from outside the Play Store. Don’t install anything else until it’s back on.</p>
+        </details>
+        <details>
+          <summary>My phone looks different, or still blocks it</summary>
+          <p>Names and buttons vary a little between phones. If yours offers only <strong>Turn off</strong> and not <strong>Pause</strong>, choose that and turn it on again after installing. Play Protect can also block an update; pause it the same way.</p>
+          <p>On a Samsung phone, <strong>Auto Blocker</strong> may stop it too. Find it by searching in <strong>Settings</strong>, turn it off to install, then turn it on again.</p>
         </details>
         <details>
           <summary>SMS or notification access is greyed out</summary>
@@ -296,5 +321,6 @@
 </footer>
 <script src="page.js"></script>
 <script type="module" src="motion.js"></script>
+<script type="module" src="install.js"></script>
 </body>
 </html>
