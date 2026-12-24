@@ -2,80 +2,145 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kanakupulla for Android</title>
-<meta name="description" content="Download Kanakupulla, the money book for your accounts, cards, loans and plans.">
+<meta name="description" content="Every rupee, in one book. Accounts, cards, loans, budgets and goals, private or planned together.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#27364a">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kanakupulla-web.vercel.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kanakupulla">
+<meta property="og:url" content="https://kanakupulla-web.vercel.app/">
+<meta property="og:title" content="Kanakupulla for Android">
+<meta property="og:description" content="Every rupee, in one book. Download the app.">
+<meta property="og:image" content="https://kanakupulla-web.vercel.app/assets/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three phones showing Kanakupulla, beside the words Every rupee, in one book">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-grid">
-    <div>
-      <p class="brand"><img src="assets/logo.svg" alt="" width="44" height="44">Kanakupulla</p>
-      <h1>Every rupee, in one book</h1>
-      <p class="lead">Accounts, cards, loans, gold, budgets and goals. Keep it private, or plan together with your partner.</p>
-      <a class="download" id="download" href="https://github.com/gurukannan22/kanakupulla-web/releases/latest/download/kanakupulla.apk">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Download for Android</span>
-      </a>
-      <p class="facts" id="facts">For Android 7 or later</p>
-    </div>
-    <div class="tiles" aria-hidden="true">
-      <div class="tile" style="--c:#1f8a6d"><span>Salary account</span><b>₹84,200</b></div>
-      <div class="tile" style="--c:#0b4da2"><span>Savings</span><b>₹2,40,000</b></div>
-      <div class="tile" style="--c:#a03c12"><span>Credit card</span><b>−₹16,870</b><i style="--p:34%"></i></div>
-      <div class="tile" style="--c:#7a2f5d"><span>Together</span><b>₹35,000</b></div>
-      <div class="tile" style="--c:#8a5f12"><span>Gold loan</span><b>−₹60,000</b></div>
-      <div class="tile" style="--c:#c0395f"><span>Trip goal</span><b>₹18,500</b><i style="--p:62%"></i></div>
-    </div>
+<nav class="nav" id="nav" aria-label="Page">
+  <div class="nav-in">
+    <a class="nav-brand" href="#top"><img src="assets/logo.svg" alt="" width="26" height="26">Kanakupulla</a>
+    <a class="nav-link" href="#install">Install</a>
+    <a class="pill small js-download" href="https://github.com/gurukannan22/kanakupulla-web/releases/latest/download/kanakupulla.apk" data-soon="Coming soon">Download</a>
   </div>
-</header>
+</nav>
 
-<main>
-  <section id="news" hidden>
-    <h2 class="band"><span class="wrap"><span>What’s new in <span id="name"></span></span> <time id="date"></time></span></h2>
-    <ul class="wrap rows" id="notes"></ul>
+<main id="top">
+  <header class="hero">
+    <h1>Every rupee,<br>in one book.</h1>
+    <p class="sub">Your accounts, cards, loans, budgets and goals. Private, or planned together.</p>
+    <a class="pill js-download" href="https://github.com/gurukannan22/kanakupulla-web/releases/latest/download/kanakupulla.apk" data-soon="First version coming soon">Download for Android</a>
+    <p class="facts" id="facts">For Android 7 or later</p>
+    <div class="trio">
+      <div class="phone side left"><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/budgets-dark.webp"><img src="assets/screens/budgets-light.webp" alt="" width="780" height="1688" fetchpriority="high"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+      <div class="phone "><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/home-dark.webp"><img src="assets/screens/home-light.webp" alt="Kanakupulla’s Home page, with every account in its own colour" width="780" height="1688" fetchpriority="high"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+      <div class="phone side right"><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/together-dark.webp"><img src="assets/screens/together-light.webp" alt="" width="780" height="1688" fetchpriority="high"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+    </div>
+  </header>
+
+  <section class="story" id="story" data-step="0" style="--c:#27364a" aria-label="Accounts">
+    <div class="stage">
+      <div class="captions">
+        <div class="caption on" data-color="#27364a"><h2>Everything, on one page.</h2><p>Bank balances, cash and what you owe on cards, together at last.</p></div>
+        <div class="caption" data-color="#1c7d62"><h2>Pick an account. The app turns its colour.</h2><p>Green is your salary account, so you always know where you are.</p></div>
+        <div class="caption" data-color="#0b4da2"><h2>Blue for savings.</h2><p>Balance, latest records and a quick Add, all for this account alone.</p></div>
+        <div class="caption" data-color="#44366f"><h2>Purple for the card.</h2><p>What you owe, how much of the limit you’ve used, and one tap to repay.</p></div>
+        </div>
+      <div class="phone "><div class="screen"><picture class="on"><source media="(prefers-color-scheme: dark)" srcset="assets/screens/home-dark.webp"><img src="assets/screens/home-light.webp" alt="Home shows ₹8,51,080 in bank and cash, with tiles for each account and card" width="780" height="1688" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/salary-dark.webp"><img src="assets/screens/salary-light.webp" alt="The salary account page in green, with its balance and latest records" width="780" height="1688" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/savings-dark.webp"><img src="assets/screens/savings-light.webp" alt="The home savings page in blue" width="780" height="1688" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/card-dark.webp"><img src="assets/screens/card-light.webp" alt="The credit card page in purple, with the amount owed and limit used" width="780" height="1688" loading="lazy" decoding="async"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+    </div>
   </section>
 
-  <section class="wrap two">
-    <div>
-      <h2>Install it</h2>
+  <section class="wrap bento-section">
+    <h2 class="big"><span>See it.</span> <span>Plan it.</span> <span>Save for it.</span></h2>
+    <div class="bento">
+      <article class="tile wide" style="--ink:var(--violet)">
+        <div><h3>Know where it went.</h3><p>Spending by day, category and label, next to what you usually spend.</p></div>
+        <div class="phone "><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/statistics-dark.webp"><img src="assets/screens/statistics-light.webp" alt="The Statistics page, with a chart of 30 days of spending" width="780" height="1688" loading="lazy" decoding="async"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+      </article>
+      <article class="tile" style="--ink:var(--indigo)">
+        <div><h3>Add it in seconds.</h3><p>Type the amount, pick a category, done.</p></div>
+        <div class="phone low"><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/add-dark.webp"><img src="assets/screens/add-light.webp" alt="The Add expense page, with ₹1,240 typed in" width="780" height="1688" loading="lazy" decoding="async"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+      </article>
+      <article class="tile" style="--ink:var(--amber)">
+        <div><h3>Budgets that look ahead.</h3><p>See what’s left, and where the month will end.</p></div>
+        <div class="phone "><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/budgets-dark.webp"><img src="assets/screens/budgets-light.webp" alt="The Budgets page, with ₹8,701 left to spend" width="780" height="1688" loading="lazy" decoding="async"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+      </article>
+      <article class="tile wide" style="--ink:var(--rose)">
+        <div><h3>Goals you can watch fill up.</h3><p>A trip, a laptop, a rainy day. Give each one an amount and a date.</p></div>
+        <div class="phone "><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/goals-dark.webp"><img src="assets/screens/goals-light.webp" alt="The Goals page, with a Kerala trip at 62 percent" width="780" height="1688" loading="lazy" decoding="async"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="together" id="together">
+    <div class="together-in">
+      <div>
+        <h2 class="big">Better, together.</h2>
+        <p class="sub">Link with your partner to split expenses, share a budget and save for the same things. Kanakupulla works out who owes whom.</p>
+        <p class="sub">Your own book stays yours. Your partner sees only what you add to Together.</p>
+      </div>
+      <div class="phone "><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screens/together-dark.webp"><img src="assets/screens/together-light.webp" alt="The Together page, showing that Arjun owes you ₹650" width="780" height="1688" loading="lazy" decoding="async"></picture><span class="status" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 44 16" width="44" height="16"><path d="M2 14h12V2z"/><rect x="21" y="3" width="19" height="10" rx="3"/><rect x="41" y="6" width="2" height="4" rx="1"/></svg></span></div></div>
+    </div>
+  </section>
+
+  <section class="wrap also">
+    <h2 class="big">And the rest of your money life.</h2>
+    <ul>
+      <li>Gold loans and renewals</li><li>EMIs</li><li>Money lent to friends</li><li>Recurring deposits</li><li>Subscriptions</li><li>Medicine refills</li><li>Shopping lists</li><li>Trip splits</li><li>Bank SMS</li><li>PDF statements</li>
+    </ul>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <img class="app-icon" src="assets/logo.svg" alt="" width="112" height="112">
+      <h2 class="big">Get Kanakupulla.</h2>
+      <a class="pill js-download" href="https://github.com/gurukannan22/kanakupulla-web/releases/latest/download/kanakupulla.apk" data-soon="First version coming soon">Download for Android</a>
       <ol class="steps">
-        <li>Tap <strong>Download for Android</strong> on your phone.</li>
-        <li>Open the downloaded file. If Android stops you, tap <strong>Settings</strong> and allow your browser to install apps.</li>
-        <li>Tap <strong>Install</strong>, then open Kanakupulla.</li>
+        <li><h3>Download</h3><p>Open this page on your phone and tap the button.</p></li>
+        <li><h3>Allow</h3><p>Open the file. If Android stops you, tap <strong>Settings</strong> and let your browser install apps.</p></li>
+        <li><h3>Install</h3><p>Tap <strong>Install</strong>, then open Kanakupulla.</p></li>
       </ol>
-    </div>
-    <div>
-      <h2>Update it</h2>
-      <p>The app tells you when a new version is ready. Download it here and install it over the old one.</p>
-      <p class="care"><strong>Don’t uninstall the old version first.</strong> Uninstalling deletes anything on the phone that isn’t in the cloud yet.</p>
-    </div>
-  </section>
+      <p class="care"><strong>Updating? Install over the old version.</strong> Don’t uninstall it first. That deletes anything on the phone that isn’t in the cloud yet.</p>
 
-  <section class="wrap help">
-    <h2>If something is blocked</h2>
-    <details>
-      <summary>SMS or notification access is greyed out</summary>
-      <p>Android limits these for apps from outside the Play Store. Open the phone’s <strong>Settings</strong>, then <strong>Apps</strong> and <strong>Kanakupulla</strong>. Tap the three dots at the top and choose <strong>Allow restricted settings</strong>. Then turn the access on in the app again.</p>
-    </details>
-    <details>
-      <summary>“App not installed”</summary>
-      <p>Check that the phone has free space, then download the file again. If you have a newer version already, Android won’t go back to an older one.</p>
-    </details>
-    <details>
-      <summary>Check that the file is genuine</summary>
-      <p>Download only from this page. The SHA-256 of the current file is:</p>
-      <p class="hash" id="hash">Shown once a version is out.</p>
-    </details>
+      <div class="more">
+        <details id="news" hidden>
+          <summary>What’s new in <span id="name"></span></summary>
+          <ul id="notes"></ul>
+          <p><time id="date"></time></p>
+        </details>
+        <details>
+          <summary>SMS or notification access is greyed out</summary>
+          <p>Android limits these for apps from outside the Play Store. Open the phone’s <strong>Settings</strong>, then <strong>Apps</strong> and <strong>Kanakupulla</strong>. Tap the three dots at the top and choose <strong>Allow restricted settings</strong>. Then turn the access on in the app again.</p>
+        </details>
+        <details>
+          <summary>Android says “App not installed”</summary>
+          <p>Check that the phone has free space, then download the file again. If you have a newer version already, Android won’t go back to an older one.</p>
+        </details>
+        <details>
+          <summary>Check that the file is genuine</summary>
+          <p>Download only from this page. The SHA-256 of the current file is:</p>
+          <p class="hash" id="hash">Shown once a version is out.</p>
+        </details>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="wrap"><a href="https://github.com/gurukannan22/kanakupulla-web/releases">All versions</a></footer>
-<script src="release.js"></script>
+<footer class="wrap">
+  <p>Screens show sample data.</p>
+  <a href="https://github.com/gurukannan22/kanakupulla-web/releases">All versions</a>
+</footer>
+<script src="page.js"></script>
 </body>
 </html>

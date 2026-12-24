@@ -2,7 +2,8 @@
 
 The page where people download the Kanakupulla Android app, and the home of its APK files under **Releases**. The app's code is in a separate private repo.
 
-- `index.html`, `style.css` and `release.js` are the page. There is no build step.
+- `index.html`, `style.css` and `page.js` are the page. There is no build step.
+- `assets/screens/` holds app screens with sample data, in light and dark. `assets/preview.jpg` (1200 × 630) is the picture shown when the link is shared.
 - `release.json` holds the current version. The app's release workflow rewrites it, so don't edit it by hand.
 - Vercel deploys `main`. `vercel.json` sets the headers.
 
