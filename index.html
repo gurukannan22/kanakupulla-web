@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanakupulla for Android</title>
+<meta name="description" content="Download Kanakupulla, the money book for your accounts, cards, loans and plans.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#27364a">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-grid">
+    <div>
+      <p class="brand"><img src="assets/logo.svg" alt="" width="44" height="44">Kanakupulla</p>
+      <h1>Every rupee, in one book</h1>
+      <p class="lead">Accounts, cards, loans, gold, budgets and goals. Keep it private, or plan together with your partner.</p>
+      <a class="download" id="download" href="https://github.com/gurukannan22/kanakupulla-web/releases/latest/download/kanakupulla.apk">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Download for Android</span>
+      </a>
+      <p class="facts" id="facts">For Android 7 or later</p>
+    </div>
+    <div class="tiles" aria-hidden="true">
+      <div class="tile" style="--c:#1f8a6d"><span>Salary account</span><b>₹84,200</b></div>
+      <div class="tile" style="--c:#0b4da2"><span>Savings</span><b>₹2,40,000</b></div>
+      <div class="tile" style="--c:#a03c12"><span>Credit card</span><b>−₹16,870</b><i style="--p:34%"></i></div>
+      <div class="tile" style="--c:#7a2f5d"><span>Together</span><b>₹35,000</b></div>
+      <div class="tile" style="--c:#8a5f12"><span>Gold loan</span><b>−₹60,000</b></div>
+      <div class="tile" style="--c:#c0395f"><span>Trip goal</span><b>₹18,500</b><i style="--p:62%"></i></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="news" hidden>
+    <h2 class="band"><span class="wrap"><span>What’s new in <span id="name"></span></span> <time id="date"></time></span></h2>
+    <ul class="wrap rows" id="notes"></ul>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>Install it</h2>
+      <ol class="steps">
+        <li>Tap <strong>Download for Android</strong> on your phone.</li>
+        <li>Open the downloaded file. If Android stops you, tap <strong>Settings</strong> and allow your browser to install apps.</li>
+        <li>Tap <strong>Install</strong>, then open Kanakupulla.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Update it</h2>
+      <p>The app tells you when a new version is ready. Download it here and install it over the old one.</p>
+      <p class="care"><strong>Don’t uninstall the old version first.</strong> Uninstalling deletes anything on the phone that isn’t in the cloud yet.</p>
+    </div>
+  </section>
+
+  <section class="wrap help">
+    <h2>If something is blocked</h2>
+    <details>
+      <summary>SMS or notification access is greyed out</summary>
+      <p>Android limits these for apps from outside the Play Store. Open the phone’s <strong>Settings</strong>, then <strong>Apps</strong> and <strong>Kanakupulla</strong>. Tap the three dots at the top and choose <strong>Allow restricted settings</strong>. Then turn the access on in the app again.</p>
+    </details>
+    <details>
+      <summary>“App not installed”</summary>
+      <p>Check that the phone has free space, then download the file again. If you have a newer version already, Android won’t go back to an older one.</p>
+    </details>
+    <details>
+      <summary>Check that the file is genuine</summary>
+      <p>Download only from this page. The SHA-256 of the current file is:</p>
+      <p class="hash" id="hash">Shown once a version is out.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap"><a href="https://github.com/gurukannan22/kanakupulla-web/releases">All versions</a></footer>
+<script src="release.js"></script>
+</body>
+</html>
