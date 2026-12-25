@@ -1,9 +1,9 @@
 {
-  "code": 115,
-  "name": "1.0.15",
-  "date": "2026-12-24",
-  "size": 38108504,
-  "sha256": "ca411d320250d72b682659ee07be6bf82457d6031e63b0cb946583986cbd4b56",
+  "code": 124,
+  "name": "1.0.24",
+  "date": "2026-12-25",
+  "size": 38762549,
+  "sha256": "0c38afb533e97f08dbef4a3d5c005e8b7a8d853df8c76b57019e9c5744efb196",
   "signer": "9f50dbc64bae4e3fe4c0a2d01a1b9062075f1e8aa32c02322f51bc16f31f7e6a",
-  "notes": "• A much smaller download, faster lists and saving, money and sync fixes, and tidier everyday screens"
+  "notes": "• Merge the major update into main"
 }
