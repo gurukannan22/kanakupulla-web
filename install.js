@@ -207,28 +207,21 @@ new IntersectionObserver(([entry]) => {
 guide.classList.add('live');
 go(0);
 
-// The file comes from GitHub. Asking for it in a hidden frame starts the
-// download and leaves this page where it is; a plain link can open the GitHub
-// app or an empty tab on a phone.
+// The file is on this site and is sent as a download, so the page stays open
+// while it is fetched.
 const said = $('#said');
 const inApp = /; wv\)|Instagram|FBA[NV]|Line\//.test(navigator.userAgent);
 for (const button of $$('.js-download')) {
   button.addEventListener('click', (event) => {
     if (!button.href) return;
-    event.preventDefault();
     if (inApp) {
+      event.preventDefault();
       said.textContent = 'This app’s browser can’t download files. Open this page in Chrome, then tap Download.';
     } else {
-      $('#getter')?.remove();
-      const frame = document.createElement('iframe');
-      frame.id = 'getter';
-      frame.hidden = true;
-      frame.title = 'Download';
-      frame.src = button.href;
-      document.body.append(frame);
       said.replaceChildren('Your download has started. Follow these steps while it finishes. Nothing happening? ');
       const link = document.createElement('a');
       link.href = button.href;
+      link.download = '';
       link.textContent = 'Use the direct link.';
       said.append(link);
       go(1);
