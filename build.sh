@@ -9,6 +9,11 @@ rm -rf dist
 mkdir dist
 cp -r assets ./*.html ./*.css ./*.js release.json dist/
 
+# "Last updated on" is the day of the newest commit, in India: a new version of
+# the app or a change to the page. It falls back to today.
+commit=$(git log -1 --format=%ct 2>/dev/null || date +%s)
+sed -i "s|<time class=\"js-updated\">[^<]*|<time datetime=\"$(TZ=Asia/Kolkata date -d "@$commit" +%F)\">$(TZ=Asia/Kolkata LC_ALL=C date -d "@$commit" '+%-d %B %Y')|" dist/index.html
+
 name=$(read_release name)
 [ -n "$name" ] || exit 0
 curl --fail --silent --show-error --location --retry 5 --retry-all-errors \

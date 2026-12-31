@@ -27,7 +27,9 @@ fetch('release.json', { cache: 'no-cache' })
       item.textContent = line;
       $('notes').append(item);
     }
-    $('news').hidden = !$('notes').children.length;
+    // The page describes one version by hand. A later one shows its own notes.
+    const described = $('latest').dataset.version === release.name;
+    $('news').hidden = described || !$('notes').children.length;
   })
   .catch(() => {});
 

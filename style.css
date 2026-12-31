@@ -337,6 +337,12 @@ html:not(.motion) .due .cap { position: static; width: 3rem; height: 3rem; }
 .flow h3 { margin-top: 2rem; font-size: 1.5rem; letter-spacing: -.02em; }
 .flow p { margin: .25rem auto 0; color: var(--muted); max-width: 28ch; text-wrap: balance; }
 
+.updated { margin-top: .25rem; }
+.latest { padding-block: var(--gap) 0; }
+.latest .sub { margin-top: 1rem; }
+.latest ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 2.5rem 2.5rem; margin-top: 3rem; }
+.latest h3 { font-size: 1.375rem; letter-spacing: -.02em; }
+.latest li p { margin-top: .5rem; color: var(--muted); max-width: 38ch; }
 .index { padding-block: var(--gap) 0; }
 .index > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 2.5rem 2rem; margin-top: 3rem; }
 .index h3 { font-size: 1.375rem; letter-spacing: -.02em; }
