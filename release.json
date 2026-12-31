@@ -1,9 +1,9 @@
 {
-  "code": 124,
-  "name": "1.0.24",
-  "date": "2026-12-25",
-  "size": 38762549,
-  "sha256": "0c38afb533e97f08dbef4a3d5c005e8b7a8d853df8c76b57019e9c5744efb196",
+  "code": 128,
+  "name": "1.0.28",
+  "date": "2026-12-31",
+  "size": 39001057,
+  "sha256": "57f588fdb76ad06ff37f161dc6f0c324cb3a00f45b8b1b5a37641d67c9e8f9e1",
   "signer": "9f50dbc64bae4e3fe4c0a2d01a1b9062075f1e8aa32c02322f51bc16f31f7e6a",
-  "notes": "• Merge the major update into main"
+  "notes": "• To KANA-109 Join six fixes in one release"
 }
